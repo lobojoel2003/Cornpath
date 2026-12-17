@@ -1,0 +1,65 @@
+{
+  "name": "@cornpath/core",
+  "version": "1.0.0",
+  "description": "Corn maze engine: lays art-aware, solvable mazes on a field's real planting grid and exports GeoJSON, KML, Shapefile and printable visitor maps.",
+  "license": "MIT",
+  "type": "module",
+  "author": "Joel Stain Lobo",
+  "homepage": "https://github.com/lobojoel2003/Cornpath#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lobojoel2003/Cornpath.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/lobojoel2003/Cornpath/issues"
+  },
+  "keywords": [
+    "corn maze",
+    "maze",
+    "agritourism",
+    "gps",
+    "geojson",
+    "kml",
+    "shapefile",
+    "precision agriculture",
+    "maze generator"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./node": {
+      "types": "./dist/node/index.d.ts",
+      "import": "./dist/node/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "cornpath": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "fast-xml-parser": "^5.12.1",
+    "fflate": "^0.8.4",
+    "shapefile": "^0.6.6"
+  }
+}

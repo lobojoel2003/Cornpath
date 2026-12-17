@@ -1,0 +1,25 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Sample field (12 acres)",
+        "note": "A made-up field outline used by the examples, tests and README images."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-93.70412, 42.00981],
+            [-93.70118, 42.00986],
+            [-93.70109, 42.00838],
+            [-93.70152, 42.00782],
+            [-93.70407, 42.00777],
+            [-93.70412, 42.00981]
+          ]
+        ]
+      }
+    }
+  ]
+}
