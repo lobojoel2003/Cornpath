@@ -44,6 +44,7 @@ export function buildInfo() {
     version,
     build: String(build),
     commit,
+    sha,
     date,
     full: `${version}+build.${build}.${commit}`,
   };
