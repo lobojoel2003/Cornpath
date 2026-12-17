@@ -1,0 +1,43 @@
+{
+  "name": "cornpath-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Corn maze design on the real planting grid: art-aware maze generation, mower-width checks, solvability proofs and GPS exports.",
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "workspaces": [
+    "packages/core",
+    "packages/web"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "npm run build -w @cornpath/core && npm run build -w @cornpath/web",
+    "dev": "npm run build -w @cornpath/core && npm run dev -w @cornpath/web",
+    "test": "npm run test -w @cornpath/core && npm run test -w @cornpath/web",
+    "test:coverage": "npm run test:coverage -w @cornpath/core",
+    "test:e2e": "npm run test:e2e -w @cornpath/web",
+    "typecheck": "npm run typecheck -w @cornpath/core && npm run typecheck -w @cornpath/web",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "verify": "npm run format:check && npm run lint && npm run typecheck && npm run test && npm run build",
+    "docs:images": "tsx scripts/render-docs.ts",
+    "build-info": "node scripts/build-info.mjs",
+    "version:bump": "node scripts/bump-version.mjs",
+    "release:notes": "node scripts/release-notes.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.5",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  }
+}

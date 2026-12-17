@@ -1,0 +1,11 @@
+node_modules
+dist
+coverage
+package-lock.json
+LICENSE
+packages/core/LICENSE
+playwright-report
+test-results
+docs/images
+examples/output
+CHANGELOG.md
