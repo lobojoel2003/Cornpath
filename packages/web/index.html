@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cornpath — corn maze design on the real planting grid</title>
+    <meta
+      name="description"
+      content="Turn a drawing or theme into a solvable corn maze laid on your field's real rows. Checks mower width, proves it can be solved, places clue stations and exports GeoJSON, KML, Shapefile and a printable visitor map."
+    />
+    <meta name="theme-color" content="#1f4d24" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Cornpath home">
+        <img src="./favicon.svg" alt="" width="34" height="34" />
+        <span class="brand-name">Cornpath</span>
+        <span class="brand-tag">corn maze design on the real planting grid</span>
+      </a>
+      <div class="topbar-actions">
+        <div class="seg" role="group" aria-label="Units">
+          <button type="button" data-units="imperial" class="active">ft</button>
+          <button type="button" data-units="metric">m</button>
+        </div>
+        <label class="btn ghost" title="Open a saved .cornpath.json project">
+          <input type="file" id="open-project" accept=".json,application/json" hidden />Open
+        </label>
+        <button
+          type="button"
+          class="btn ghost"
+          id="save-project"
+          title="Save this design as a project file"
+        >
+          Save
+        </button>
+        <button type="button" class="btn ghost" id="new-project" title="Start over">New</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="panel" id="panel" aria-label="Design steps">
+        <section class="step" id="step-field">
+          <h2><span class="num">1</span> Field</h2>
+          <p class="hint">Find your field on the map and trace its edge, or import a boundary.</p>
+          <div class="row wrap">
+            <button type="button" class="btn primary" id="trace">Trace boundary</button>
+            <button type="button" class="btn" id="sample">Load sample field</button>
+            <label class="btn">
+              <input
+                type="file"
+                id="import-field"
+                accept=".geojson,.json,.kml,application/geo+json,application/vnd.google-earth.kml+xml"
+                hidden
+              />Import…
+            </label>
+          </div>
+          <form class="row" id="goto-form">
+            <input
+              id="goto"
+              type="text"
+              placeholder="lat, lon  e.g. 42.0088, -93.7026"
+              aria-label="Go to coordinates"
+            />
+            <button type="submit" class="btn">Go</button>
+            <button
+              type="button"
+              class="btn icon"
+              id="locate"
+              title="Use my location"
+              aria-label="Use my location"
+            >
+              ◎
+            </button>
+          </form>
+          <div class="field-info" id="field-info"></div>
+          <div class="grid2">
+            <label
+              >Row spacing
+              <span class="unit-input"
+                ><input type="number" id="row-spacing" min="5" step="0.5" /><span
+                  class="unit"
+                  data-unit="short-length"
+                  >in</span
+                ></span
+              >
+            </label>
+            <label
+              >Rows run toward
+              <span class="unit-input"
+                ><input type="number" id="row-heading" min="0" max="179.99" step="0.1" /><span
+                  class="unit"
+                  >°</span
+                ></span
+              >
+            </label>
+          </div>
+          <button type="button" class="link" id="heading-auto">Use the longest field edge</button>
+        </section>
+
+        <section class="step" id="step-art">
+          <h2><span class="num">2</span> Art</h2>
+          <p class="hint">
+            Upload a logo or sketch, pick a theme, or add text. Lines become mowed paths.
+          </p>
+          <div class="row wrap">
+            <label class="btn">
+              <input
+                type="file"
+                id="upload-art"
+                accept="image/png,image/jpeg,image/svg+xml,image/webp,image/gif"
+                hidden
+              />Upload image…
+            </label>
+            <select id="add-theme" aria-label="Add a theme">
+              <option value="">Add a theme…</option>
+            </select>
+            <button type="button" class="btn" id="add-text">Add text</button>
+          </div>
+          <ul class="layers" id="layers"></ul>
+          <div class="layer-editor" id="layer-editor" hidden></div>
+        </section>
+
+        <section class="step" id="step-maze">
+          <h2><span class="num">3</span> Maze</h2>
+          <div class="seg wide" role="group" aria-label="Difficulty" id="difficulty">
+            <button type="button" data-value="easy">Easy</button>
+            <button type="button" data-value="medium">Medium</button>
+            <button type="button" data-value="hard">Hard</button>
+          </div>
+          <div class="grid2">
+            <label
+              >Path width
+              <span class="unit-input"
+                ><input type="number" id="path-width" min="0.5" step="0.5" /><span
+                  class="unit"
+                  data-unit="length"
+                  >ft</span
+                ></span
+              >
+            </label>
+            <label
+              >Mower width
+              <span class="unit-input"
+                ><input type="number" id="mower-width" min="0.5" step="0.5" /><span
+                  class="unit"
+                  data-unit="length"
+                  >ft</span
+                ></span
+              >
+            </label>
+            <label
+              >Corn between paths
+              <span class="unit-input"
+                ><input type="number" id="wall-width" min="0.5" step="0.5" /><span
+                  class="unit"
+                  data-unit="length"
+                  >ft</span
+                ></span
+              >
+            </label>
+            <label
+              >Clue stations
+              <input type="number" id="stations" min="0" max="40" step="1" />
+            </label>
+          </div>
+          <label
+            >Design seed
+            <span class="row"
+              ><input type="text" id="seed" spellcheck="false" /><button
+                type="button"
+                class="btn icon"
+                id="reroll"
+                title="New random seed"
+                aria-label="New random seed"
+              >
+                🎲
+              </button></span
+            >
+          </label>
+          <div class="row wrap">
+            <button type="button" class="btn" id="pick-entrance">Set entrance</button>
+            <button type="button" class="btn" id="pick-exit">Set exit</button>
+            <button type="button" class="link" id="gates-auto">Automatic</button>
+          </div>
+          <div class="row">
+            <button type="button" class="btn primary block" id="generate">Generate maze</button>
+          </div>
+          <label class="check"
+            ><input type="checkbox" id="auto-generate" checked /> Regenerate automatically</label
+          >
+        </section>
+
+        <section class="step" id="step-checks">
+          <h2><span class="num">4</span> Checks</h2>
+          <div id="checks"><p class="hint">Generate a maze to see the checks.</p></div>
+          <div class="row wrap toggles">
+            <label class="check"><input type="checkbox" id="show-solution" /> Show solution</label>
+            <label class="check"
+              ><input type="checkbox" id="show-stations" checked /> Clue stations</label
+            >
+            <label class="check"><input type="checkbox" id="show-art" checked /> Art preview</label>
+          </div>
+        </section>
+
+        <section class="step" id="step-export">
+          <h2><span class="num">5</span> Export</h2>
+          <div class="grid2">
+            <label>Map title <input type="text" id="title" placeholder="Corn Maze" /></label>
+            <label
+              >Subtitle
+              <input type="text" id="subtitle" placeholder="Find your way through the corn!"
+            /></label>
+          </div>
+          <label
+            >Paper
+            <select id="paper">
+              <option value="letter">Letter</option>
+              <option value="tabloid">Tabloid (11×17)</option>
+              <option value="a4">A4</option>
+              <option value="a3">A3</option>
+            </select>
+          </label>
+          <div class="exports">
+            <button type="button" class="btn" data-export="geojson" disabled>GeoJSON</button>
+            <button type="button" class="btn" data-export="kml" disabled>KML</button>
+            <button type="button" class="btn" data-export="shp" disabled>Shapefile</button>
+            <button type="button" class="btn" data-export="csv" disabled>Cut sheet (CSV)</button>
+            <button type="button" class="btn" data-export="map-svg" disabled>
+              Visitor map (SVG)
+            </button>
+            <button type="button" class="btn" data-export="map-png" disabled>
+              Visitor map (PNG)
+            </button>
+            <button type="button" class="btn" data-export="staff" disabled>
+              Staff map + answers
+            </button>
+            <button type="button" class="btn" data-export="print" disabled>Print map</button>
+          </div>
+          <p class="hint small">
+            Cut files are WGS84 longitude/latitude. Shapefiles import into most farm GPS software;
+            KML opens in Google Earth.
+          </p>
+        </section>
+      </aside>
+
+      <section class="map-wrap">
+        <div id="map" aria-label="Map"></div>
+        <div class="map-toolbar">
+          <div class="seg" role="group" aria-label="Basemap" id="basemap">
+            <button type="button" data-value="satellite" class="active">Satellite</button>
+            <button type="button" data-value="plain">Plain</button>
+          </div>
+        </div>
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+        <div class="banner" id="banner" hidden></div>
+        <div class="empty" id="empty">
+          <img src="./favicon.svg" alt="" width="56" height="56" />
+          <h3>Design a corn maze on your real field</h3>
+          <ol>
+            <li>Find your field and <b>trace its edge</b> (or load the sample).</li>
+            <li>Add a logo, theme or text.</li>
+            <li>Pick a difficulty — Cornpath checks it and exports cut files.</li>
+          </ol>
+          <button type="button" class="btn primary" id="empty-sample">Try the sample field</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span id="build-info"></span>
+      <span>·</span>
+      <a href="https://github.com/lobojoel2003/Cornpath" target="_blank" rel="noopener">Source</a>
+      <span>·</span>
+      <span>App AGPL-3.0 · core library MIT</span>
+    </footer>
+    <div class="toasts" id="toasts" aria-live="polite"></div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
