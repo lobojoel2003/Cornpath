@@ -82,7 +82,7 @@ jobs:
           case "$VERSION" in *-*) PRERELEASE="--prerelease";; esac
           if gh release view "$TAG" > /dev/null 2>&1; then
             gh release upload "$TAG" release/* --clobber
-            gh release edit "$TAG" --notes-file release-notes.md
+            gh release edit "$TAG" --title "Cornpath $VERSION" --notes-file release-notes.md
           else
             gh release create "$TAG" release/* --title "Cornpath $VERSION" \
               --notes-file release-notes.md --verify-tag $PRERELEASE
