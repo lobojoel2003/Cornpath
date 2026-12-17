@@ -29,8 +29,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh api "repos/${GITHUB_REPOSITORY}/pages" > /dev/null 2>&1; then
+          if source=$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq .build_type 2>/dev/null); then
             echo "enabled=true" >> "$GITHUB_OUTPUT"
+            echo "Pages source: ${source}"
+            if [ "$source" != "workflow" ]; then
+              echo "::warning::GitHub Pages deploys from a branch, which competes with this workflow. Set Settings → Pages → Source to GitHub Actions."
+            fi
           else
             echo "enabled=false" >> "$GITHUB_OUTPUT"
             echo "::notice::GitHub Pages is not enabled. Turn it on in Settings → Pages → Source: GitHub Actions to deploy the web app."
