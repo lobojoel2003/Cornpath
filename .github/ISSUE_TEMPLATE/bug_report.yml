@@ -1,0 +1,27 @@
+name: Bug report
+description: Something in Cornpath does not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: project
+    attributes:
+      label: Project file or settings
+      description: If you can, attach the `.cornpath.json` project (File → Save) or list the field size, row spacing, path width and seed.
+  - type: input
+    id: version
+    attributes:
+      label: Version and build
+      description: Shown at the bottom of the web app, or run `cornpath --version`.
+      placeholder: Cornpath v1.0.0 · build 12 (abc1234)
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options: [Web app, CLI, Library (@cornpath/core)]
