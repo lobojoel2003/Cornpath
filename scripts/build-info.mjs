@@ -4,7 +4,7 @@
  *
  *   version  from package.json (semver)
  *   build    CI run number (BUILD_NUMBER / GITHUB_RUN_NUMBER) or the git commit count locally
- *   commit   short git SHA
+ *   commit   short git SHA of the checked-out commit (sha: the full SHA)
  *   date     ISO build date (UTC)
  *
  * Usage: node scripts/build-info.mjs [--json | --env]
@@ -33,7 +33,10 @@ export function buildInfo() {
     process.env.GITHUB_RUN_NUMBER ||
     git('rev-list --count HEAD') ||
     '0';
-  const commit = (process.env.GITHUB_SHA || git('rev-parse HEAD') || 'unknown').slice(0, 7);
+  // The checked-out commit, which can differ from GITHUB_SHA (e.g. a release run started from
+  // main for an older tag).
+  const sha = git('rev-parse HEAD') || process.env.GITHUB_SHA || 'unknown';
+  const commit = sha.slice(0, 7);
   const date = new Date(
     Number(process.env.SOURCE_DATE_EPOCH || 0) * 1000 || Date.now(),
   ).toISOString();

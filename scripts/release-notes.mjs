@@ -43,6 +43,6 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
 | \`cornpath-sample-${version}.zip\` | Every output for the sample field: GeoJSON, KML, Shapefile, cut sheet, visitor and staff maps |
 | \`SHA256SUMS.txt\` | Checksums of the files above |
 
-**Build** ${info.build} · commit [\`${info.commit}\`](https://github.com/${repo}/commit/${process.env.GITHUB_SHA || info.commit}) · built ${info.date.slice(0, 10)} · \`${info.full}\`
+**Build** ${info.build} · commit [\`${info.commit}\`](https://github.com/${repo}/commit/${info.sha}) · built ${info.date.slice(0, 10)} · \`${info.full}\`
 `);
 }
