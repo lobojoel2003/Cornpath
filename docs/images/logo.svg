@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t">
+  <title id="t">Cornpath</title>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f6b2f"/>
+      <stop offset="1" stop-color="#1b4220"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#g)"/>
+  <g stroke="#1b4220" stroke-opacity="0.45" stroke-width="2">
+    <path d="M26 18v92M42 18v92M58 18v92M74 18v92M90 18v92M106 18v92"/>
+  </g>
+  <path d="M30 110V82h32V62H30V34h52v28h18V18" fill="none" stroke="#f3c96b" stroke-width="13" stroke-linejoin="miter" stroke-linecap="butt"/>
+  <circle cx="30" cy="104" r="7" fill="#fbf6ea"/>
+  <path d="M100 12l-12 14h24z" fill="#fbf6ea"/>
+</svg>
