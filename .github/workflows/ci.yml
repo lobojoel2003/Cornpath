@@ -53,7 +53,7 @@ jobs:
         if: matrix.node == 24
         run: |
           node -e "const s=require('./packages/core/coverage/coverage-summary.json').total;console.log('| Metric | Coverage |\n| --- | --- |\n'+['statements','branches','functions','lines'].map(k=>'| '+k+' | '+s[k].pct+'% |').join('\n'))" >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         if: matrix.node == 24
         with:
           name: coverage
@@ -89,7 +89,7 @@ jobs:
         run: |
           echo "### Cornpath ${FULL}" >> "$GITHUB_STEP_SUMMARY"
           echo "Build **${BUILD}** · commit \`${COMMIT}\`" >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         with:
           name: cornpath-${{ env.VERSION }}-build${{ env.BUILD }}
           path: |
@@ -115,7 +115,7 @@ jobs:
         run: npm run test:e2e
         env:
           CI: true
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: playwright-report
