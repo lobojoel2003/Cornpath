@@ -58,7 +58,7 @@
     "prepack": "npm run build"
   },
   "devDependencies": {
-    "fast-xml-parser": "^5.12.1",
+    "fast-xml-parser": "^5.12.2",
     "fflate": "^0.8.4",
     "shapefile": "^0.6.6"
   }
